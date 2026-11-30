@@ -12,6 +12,11 @@ const ele = document.querySelector("#myBox");
 
 // ele.addEventListener("click", perform_action);
 
+// ele.addEventListener("mouseover", (event) => {
+//   event.target.style.backgroundColor = "orange";
+//   event.target.textContent = "stop hovering me😒";
+// });
+
 ele.addEventListener("mouseover", (event) => {
   event.target.style.backgroundColor = "orange";
   event.target.textContent = "stop hovering me😒";
