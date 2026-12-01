@@ -17,7 +17,9 @@ const ele = document.querySelector("#myBox");
 //   event.target.textContent = "stop hovering me😒";
 // });
 
-ele.addEventListener("mouseover", (event) => {
-  event.target.style.backgroundColor = "orange";
-  event.target.textContent = "stop hovering me😒";
-});
+// ele.addEventListener("mouseover", (event) => {
+//   event.target.style.backgroundColor = "orange";
+//   event.target.textContent = "stop hovering me😒";
+// });
+
+ele.addEventListener("mouseout", (event) => {});
