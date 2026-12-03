@@ -10,30 +10,29 @@
 // 2. clean the kitchen
 // 3. take out the trash and throw it in dustbin
 
-function washingClothes(callback) {
-  setTimeout(() => {
-    console.log("wash the clothes👗");
-    callback();
-  }, 3000);
-}
-
-function cleanKitchen(callback) {
-  setTimeout(() => {
-    console.log("clean the kitchen🧽");
-    callback();
-  }, 4000);
-}
-
-function throwTheTrash(callback) {
-  setTimeout(() => {
-    console.log("throwing the trash🗑️");
-    callback();
-  }, 1000);
-}
-washingClothes(() => {
-  cleanKitchen(() => {
-    throwTheTrash(() => {
-      console.log("Ready to go for Wonderla😃🤗");
-    });
+function washingClothes() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve("washing the clothes👗");
+    }, 3000);
   });
-});
+}
+
+function cleanKitchen() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve("clean the kitchen🧽");
+    }, 4000);
+  });
+}
+
+function throwTheTrash() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve("throwing the trash🗑️");
+    }, 1000);
+  });
+}
+washingClothes().then((action) => console.log(action));
+cleanKitchen().then((action) => console.log(action));
+throwTheTrash().then((action) => console.log(action));
