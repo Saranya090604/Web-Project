@@ -13,7 +13,12 @@
 function washingClothes() {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
-      resolve("washing the clothes👗");
+      const washcloth = false;
+      if (true) {
+        resolve("washing the clothes👗");
+      } else {
+        reject("you didnt wash ");
+      }
     }, 3000);
   });
 }
@@ -21,7 +26,12 @@ function washingClothes() {
 function cleanKitchen() {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
-      resolve("clean the kitchen🧽");
+      const cleankitch = true;
+      if (true) {
+        resolve("clean the kitchen🧽");
+      } else {
+        reject("you didnt clean");
+      }
     }, 4000);
   });
 }
@@ -29,10 +39,29 @@ function cleanKitchen() {
 function throwTheTrash() {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
-      resolve("throwing the trash🗑️");
+      const throwgarbage = false;
+      if (true) {
+        resolve("throwing the trash🗑️");
+      } else {
+        reject("you idiot");
+      }
     }, 1000);
   });
 }
-washingClothes().then((action) => console.log(action));
-cleanKitchen().then((action) => console.log(action));
-throwTheTrash().then((action) => console.log(action));
+washingClothes()
+  .then((action) => {
+    console.log(action);
+    return cleanKitchen();
+  })
+
+  .then((action) => {
+    console.log(action);
+    return throwTheTrash();
+  })
+
+  .then((action) => {
+    console.log(action);
+    console.log("All tasks are completed");
+  })
+
+  .catch((failed) => console.error(failed));
